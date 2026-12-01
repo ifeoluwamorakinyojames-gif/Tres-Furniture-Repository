@@ -1,4 +1,5 @@
 import Head from 'next/head';
+import FeaturedProducts from '../../components/FeaturedProducts';
 import Link from 'next/link';
 import { GetStaticPaths, GetStaticProps } from 'next';
 import { Header, Footer, ProductCard } from '../../components/Site';
@@ -13,7 +14,6 @@ export const getStaticProps: GetStaticProps = async ({ params }) => ({
 export default function Category({ slug }: { slug: string }) {
   const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://rufes-home-and-lifestyle.pages.dev';
   const c = categories.find(x => x.slug === slug)!;
-  const list = products.filter(p => p.kind === slug);
   return (
     <>
       <Head>
@@ -41,18 +41,7 @@ export default function Category({ slug }: { slug: string }) {
           {c.description}. Explore our selection and contact RUFES Strategic
           Ventures to confirm products currently available at our Lagos headquarters or Airport Road showroom in Effurun.
         </p>
-        {list.length ? (
-          <div className="grid">
-            {list.map(p => (
-              <ProductCard key={p.slug} p={p} />
-            ))}
-          </div>
-        ) : (
-          <div className="empty">
-            Our online catalogue for this department is being prepared. Please
-            contact the showroom to ask about current products.
-          </div>
-        )}
+        <FeaturedProducts category={slug} />
         <h2>Explore {c.name.toLowerCase()} in Lagos and Warri</h2>
         <p>RUFES Strategic Ventures helps customers explore {c.name.toLowerCase()} for homes, businesses and other spaces. The catalogue is illustrative; request real product photographs and confirm exact sizes, colours, materials, installation requirements and stock with the showroom before ordering.</p>
         <h3>Prices, delivery and availability</h3><p>Request a quotation with your preferred model, dimensions, quantity and delivery location in Lagos or Warri. Our team can confirm current stock and applicable delivery or installation charges.</p><h3>What to consider when choosing</h3>
