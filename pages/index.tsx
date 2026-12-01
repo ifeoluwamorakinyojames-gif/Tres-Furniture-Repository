@@ -4,7 +4,6 @@ import { Header, Footer, CategoryCard, ProductCard } from '../components/Site';
 import { categories, products, photos } from '../lib/catalog';
 import { services, articles } from '../lib/content';
 import HomeHeroSlider from '../components/HomeHeroSlider';
-import FeaturedProducts from '../components/FeaturedProducts';
 import { useSiteImages } from '../components/useSiteImages';
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://rufes-home-and-lifestyle.pages.dev';
@@ -33,7 +32,7 @@ export default function Home() {
     <div className="promiseBar"><span>Thoughtfully curated collections</span><span>Installation & styling enquiries</span><span>Visit our Lagos &amp; Warri showrooms</span></div>
     <main className="homeMain">
       <section className="wrap">
-        <div className="sectionTitle"><div><span className="sectionKicker">EXPLORE RUFES</span><h2>Explore our collections</h2></div><Link href="/collections">All collections →</Link></div>
+        <div className="sectionTitle"><div><span className="sectionKicker">EXPLORE RUFES</span><h2>Explore our product collections</h2></div><Link href="/collections">All collections →</Link></div>
         <div className="categoryGrid">{categories.map(c => <CategoryCard key={c.slug} c={c} />)}</div>
       </section>
       <section className="wrap editorialWrap">
@@ -41,11 +40,6 @@ export default function Home() {
         <div className="editorialGrid">{groups.map(g => <Link className="editorialCard" key={g.name} href={g.href} style={{ backgroundImage: 'linear-gradient(0deg,rgba(23,16,14,.82),transparent 72%),url(' + siteImage('editorial:'+ (g.href.split('/').pop()||'furniture'),g.image).src + ')' }}>
           <div><span>{g.tag}</span><h3>{g.name}</h3><p>{g.text}</p><strong>Explore collection →</strong></div>
         </Link>)}</div>
-      </section>
-      <section className="wrap">
-        <div className="sectionTitle"><div><span className="sectionKicker">THE RUFES EDIT</span><h2>Featured product inspiration</h2></div><Link href="/collections">View all →</Link></div>
-        <p className="muted">Illustrative catalogue images. Contact the showroom to confirm actual models, prices and stock.</p>
-        <FeaturedProducts />
       </section>
       <section className="widePromo"><div className="widePromoImage" style={{backgroundImage:'url(' + siteImage('promo:lighting',photos.lighting).src + ')'}}/><div className="widePromoCopy"><span className="sectionKicker">THE LIGHTING COLLECTION</span><h2>Make a statement with light.</h2><p>From contemporary chandeliers to warm decorative lighting, explore ideas for memorable interiors.</p><Link className="btn" href="/collections/lighting">Explore lighting →</Link></div></section>
       <section className="wrap">
