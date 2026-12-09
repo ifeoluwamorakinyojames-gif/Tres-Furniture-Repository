@@ -49,15 +49,12 @@ export function ProductCard({ p }: { p: (typeof products)[number] }) {
   return (
     <article className="product">
       <Link href={'/products/' + p.slug}>
-        <ImageCard
-          kind={p.kind}
-          alt={p.name + ' — illustrative category photograph'}
-        />
+        {'image' in p && typeof p.image === 'string' ? <img src={p.image} alt={p.name} loading="lazy" /> : <ImageCard kind={p.kind} alt={p.name + ' — illustrative category photograph'} />}
       </Link>
       <div className="details">
         <span className="muted">{p.category}</span>
         <h3>{p.name}</h3>
-        <p className="muted">Request a quote for current options and availability.</p>
+        <p className="muted">{p.description}</p>
         <Link href={'/products/' + p.slug}>View product →</Link>
       </div>
     </article>
