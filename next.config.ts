@@ -1,4 +1,7 @@
 import type { NextConfig } from 'next';
+import { PHASE_PRODUCTION_BUILD } from 'next/constants';
+import { execFileSync } from 'node:child_process';
+import { join } from 'node:path';
 
 const nextConfig: NextConfig = {
   output: 'export',
@@ -13,4 +16,9 @@ const nextConfig: NextConfig = {
   },
 };
 
-export default nextConfig;
+export default function config(phase: string): NextConfig {
+  if (phase === PHASE_PRODUCTION_BUILD) {
+    execFileSync(process.execPath, [join(process.cwd(), 'scripts/generate-sitemap.cjs')], { stdio: 'inherit' });
+  }
+  return nextConfig;
+}
