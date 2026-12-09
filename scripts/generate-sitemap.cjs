@@ -1,7 +1,10 @@
 const fs = require('node:fs');
-const base = (process.env.NEXT_PUBLIC_SITE_URL || 'https://rufes-home-and-lifestyle.pages.dev').replace(/\/$/, '');
+const base = (process.env.NEXT_PUBLIC_SITE_URL || 'https://rufesventures.com').replace(/\/$/, '');
 const slugs = source => [...source.matchAll(/slug:\s*["']([^"']+)["']/g)].map(m => m[1]);
 const catalogue = fs.readFileSync('lib/catalog.ts', 'utf8');
+const path = require('node:path');
+const images = [...catalogue.matchAll(/image:\s*["']([^"']+)["'],\s*source:\s*["']([^"']+)["']/g)];
+for (const [, image, source] of images) { const dest = path.join('public', image); fs.mkdirSync(path.dirname(dest), {recursive:true}); fs.copyFileSync(source,dest); }
 const content = fs.readFileSync('lib/content.ts', 'utf8');
 const products = slugs(catalogue.split('export const categories')[0]);
 const categories = slugs(catalogue.split('export const categories')[1].split('export const photos')[0]);
