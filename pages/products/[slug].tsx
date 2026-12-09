@@ -12,17 +12,18 @@ export const getStaticProps: GetStaticProps = async ({ params }) => ({
 });
 export default function Product({ slug }: { slug: string }) {
   const p = products.find(x => x.slug === slug)!;
-  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://rufes-home-and-lifestyle.pages.dev';
+  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://rufesventures.com';
+  const image = 'image' in p && typeof p.image === 'string' ? p.image : photos[p.kind];
+  const absoluteImage = new URL(image, siteUrl).href;
   const jsonLd = {
     '@context': 'https://schema.org',
     '@type': 'Product',
     name: p.name,
     description: p.description,
     category: p.category,
-    image: photos[p.kind],
+    image: absoluteImage,
     url: siteUrl + '/products/' + p.slug + '/',
     seller: { '@type': 'Organization', name: 'RUFES Strategic Ventures' },
-    brand: { '@type': 'Brand', name: 'RUFES Strategic Ventures' },
   };
   return (
     <>
@@ -32,7 +33,7 @@ export default function Product({ slug }: { slug: string }) {
         <meta property="og:type" content="product" />
         <meta property="og:title" content={p.name + ' in Lagos and Warri | RUFES'} />
         <meta property="og:description" content={p.description} />
-        <meta property="og:image" content={photos[p.kind]} />
+        <meta property="og:image" content={absoluteImage} />
         <meta
           name="description"
           content={
@@ -52,7 +53,7 @@ export default function Product({ slug }: { slug: string }) {
           <Link href="/collections">Collections</Link> / {p.name}
         </div>
         <div className="detailGrid">
-          <ImageCard kind={p.kind} alt={p.name + ' illustrative photograph'} />
+          <img src={image} alt={p.name + ' catalogue photograph'} />
           <div>
             <span className="eyebrow">{p.category}</span>
             <h1>{p.name} in Lagos and Warri</h1>
