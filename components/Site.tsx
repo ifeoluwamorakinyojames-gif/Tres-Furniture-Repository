@@ -38,7 +38,8 @@ export function Footer() {
 }
 export function ImageCard({ kind, alt }: { kind: string; alt: string }) {
   const image = useSiteImages()('category:' + kind, photos[kind] || photos.decor);
-  return <img src={image.src} alt={image.alt || alt} loading="lazy" />;
+  const direct = products.find(p=>p.kind===kind&&p.image)?.image;
+  return <img src={direct || image.src} alt={direct ? alt : image.alt || alt} loading="lazy" />;
 }
 export function ProductCard({ p }: { p: (typeof products)[number] }) {
   return (
