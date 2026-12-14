@@ -5,7 +5,7 @@ import { useSiteImages } from './useSiteImages';
 
 const photo = (slug: string, kind: string) => products.find(p => p.slug === slug)?.image || photos[kind];
 const defaultSlides = [
-  { slot:'hero:overview', title:'Your One-Stop Shop for Gym, Furniture & Playground Equipment', image:photos.furniture, href:'/collections', action:'Explore collections' },
+  { slot:'hero:overview', title:'Your One-Stop Shop for Gym, Furniture & Playground Equipment', image:'/file_00000000910882108940ebaed4e952b1.png', href:'/collections', action:'Explore collections' },
   { slot:'hero:commercial-playhouse', title:'Commercial Playhouse', image:photo('triple-tower-playground-with-swings','playground'), href:'/collections/playground', action:'Explore collection' },
   { slot:'hero:swimming-pool', title:'Swimming Pool', image:photo('four-lane-rainbow-water-slide','playground'), href:'/collections/playground', action:'Explore collection' },
   { slot:'hero:bouncing-castles', title:'Bouncing Castles', image:photo('castle-bounce-house-with-double-slide','playground'), href:'/collections/playground', action:'Explore collection' },
@@ -20,7 +20,7 @@ const defaultSlides = [
 export default function HomeHeroSlider() {
   const [active, setActive] = useState(0);
   const siteImage = useSiteImages();
-  const slides = defaultSlides.map(s => ({...s,image:s.image.startsWith('/products-media/')?s.image:siteImage(s.slot,s.image).src}));
+  const slides = defaultSlides.map(s => ({...s,image:s.image.startsWith('/')?s.image:siteImage(s.slot,s.image).src}));
   const [paused, setPaused] = useState(false);
   useEffect(() => {
     if (paused || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
@@ -33,21 +33,22 @@ export default function HomeHeroSlider() {
   };
 
   return (
-    <section className="rufesSlider" aria-label="Featured RUFES collections" aria-roledescription="carousel" onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)} onFocusCapture={() => setPaused(true)} onBlurCapture={event => { if (!event.currentTarget.contains(event.relatedTarget as Node | null)) setPaused(false); }}>
+    <section className="rufesSlider" style={active===0?{height:"auto",minHeight:0,aspectRatio:"2 / 1"}:undefined} aria-label="Featured RUFES collections" aria-roledescription="carousel" onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)} onFocusCapture={() => setPaused(true)} onBlurCapture={event => { if (!event.currentTarget.contains(event.relatedTarget as Node | null)) setPaused(false); }}>
+      <h1 style={{position:"absolute",width:1,height:1,overflow:"hidden",clipPath:"inset(50%)"}}>{defaultSlides[0].title}</h1>
       {slides.map((slide, index) => (
         <div key={slide.slot} className={'rufesSlide' + (index === active ? ' isActive' : '')} aria-hidden={index !== active} style={{ backgroundImage: 'none', backgroundColor: '#302321' }}>
-          {index === active && <div aria-hidden="true" style={{position:'absolute',inset:0,overflow:'hidden',pointerEvents:'none'}}><div style={{position:'absolute',inset:'-24px',backgroundImage:'url("'+slide.image+'")',backgroundSize:'cover',backgroundPosition:'center',filter:'blur(28px)',opacity:.85}}/><div style={{position:'absolute',inset:0,background:'linear-gradient(90deg,rgba(35,22,20,.55),rgba(35,22,20,.08) 65%,rgba(35,22,20,.2))'}}/></div>}
-          {index === active && index === 0 && <div style={{position:'absolute',inset:0,display:'grid',gridTemplateColumns:'repeat(3,minmax(0,1fr))',gap:4}}>{[photo('motorised-treadmill-with-display','gym'),siteImage('category:furniture',photos.furniture).src,photo('triple-tower-playground-with-swings','playground')].map((src,i)=><img key={i} src={src} alt={['Gym equipment','Furniture','Playground equipment'][i]} style={{width:'100%',height:'100%',objectFit:'cover',minWidth:0}}/>)}</div>}
+          {index === active && index !== 0 && <div aria-hidden="true" style={{position:'absolute',inset:0,overflow:'hidden',pointerEvents:'none'}}><div style={{position:'absolute',inset:'-24px',backgroundImage:'url("'+slide.image+'")',backgroundSize:'cover',backgroundPosition:'center',filter:'blur(28px)',opacity:.85}}/><div style={{position:'absolute',inset:0,background:'linear-gradient(90deg,rgba(35,22,20,.55),rgba(35,22,20,.08) 65%,rgba(35,22,20,.2))'}}/></div>}
+          {index === active && index === 0 && <Link href="/collections/" aria-label={slide.title + ' — Explore collections'} style={{position:'absolute',inset:0,display:'block',background:'#750b0b'}}><img src={slide.image} alt={slide.title} fetchPriority="high" loading="eager" style={{width:'100%',height:'100%',objectFit:'contain',display:'block'}}/></Link>}
           {index === active && index !== 0 && <img className="rufesFitImage" src={slide.image} alt={slide.title} style={{position:'absolute',inset:0,width:'100%',height:'100%',objectFit:'contain',objectPosition:'center',pointerEvents:'none'}} />}
-          <div className="rufesSlideInner" style={{position:'relative',zIndex:1,textShadow:'0 2px 8px #231614',background:'linear-gradient(90deg,rgba(35,22,20,.78),rgba(35,22,20,.38) 75%,transparent)',borderRadius:8}}> 
+          {index !== 0 && <div className="rufesSlideInner" style={{position:'relative',zIndex:1,textShadow:'0 2px 8px #231614',background:'linear-gradient(90deg,rgba(35,22,20,.78),rgba(35,22,20,.38) 75%,transparent)',borderRadius:8}}> 
             <span className="showcaseKicker">RUFES · LAGOS &amp; WARRI</span>
-            {index === 0 ? <h1>{slide.title}</h1> : <h2>{slide.title}</h2>}
-            {index === 0 && <p>Explore our Lagos and Warri showrooms.</p>}
+            <h2>{slide.title}</h2>
+            
             <div className="heroActions">
               <Link className="btn" href={slide.href} tabIndex={index === active ? 0 : -1}>{slide.action} →</Link>
               <Link className="outlineBtn" href="/contact" tabIndex={index === active ? 0 : -1}>Request a quotation</Link>
             </div>
-          </div>
+          </div>}
         </div>
       ))}
       <div className="rufesSliderControls">
