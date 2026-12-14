@@ -3,7 +3,7 @@ import FeaturedProducts from '../../components/FeaturedProducts';
 import Link from 'next/link';
 import { GetStaticPaths, GetStaticProps } from 'next';
 import { Header, Footer, ProductCard } from '../../components/Site';
-import { categories, products } from '../../lib/catalog';
+import { categories, products, photos } from '../../lib/catalog';
 export const getStaticPaths: GetStaticPaths = async () => ({
   paths: categories.map(c => ({ params: { slug: c.slug } })),
   fallback: false,
@@ -12,7 +12,7 @@ export const getStaticProps: GetStaticProps = async ({ params }) => ({
   props: { slug: params?.slug },
 });
 export default function Category({ slug }: { slug: string }) {
-  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://rufes-home-and-lifestyle.pages.dev';
+  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://rufesventures.com';
   const c = categories.find(x => x.slug === slug)!;
   return (
     <>
@@ -41,7 +41,17 @@ export default function Category({ slug }: { slug: string }) {
           {c.description}. Explore our selection and contact RUFES Strategic
           Ventures to confirm products currently available at our Lagos headquarters or Airport Road showroom in Effurun.
         </p>
-        <FeaturedProducts category={slug} />
+        {slug === 'furniture' ? <div className="categoryGrid">{[
+          {name:'Couches',kind:'furniture',id:'couches'},
+          {name:'Rugs',kind:'textiles',id:'rugs'},
+          {name:'Throw Pillows',kind:'textiles',id:'throw-pillows'},
+          {name:'Figurines',kind:'decor',id:'figurines'},
+          {name:'Tables and Dining Sets',kind:'furniture',id:'tables-dining'},
+          {name:'Chandeliers and Lamps',kind:'lighting',id:'lighting'},
+          {name:'Plants and Vases',kind:'flowers',id:'plants-vases'},
+          {name:'Mirrors and Picture Frames',kind:'decor',id:'mirrors-frames'},
+        ].map(t=><Link className="tile" key={t.id} href={t.kind==='furniture'?'#furniture-products':'/collections/'+t.kind+'/'}><img src={photos[t.kind]} alt={t.name+' collection illustration'} loading="lazy"/><div><strong>{t.name}</strong></div></Link>)}</div>:null}
+        <div id="furniture-products"><FeaturedProducts category={slug} /></div>
         <h2>Explore {c.name.toLowerCase()} in Lagos and Warri</h2>
         <p>RUFES Strategic Ventures helps customers explore {c.name.toLowerCase()} for homes, businesses and other spaces. The catalogue is illustrative; request real product photographs and confirm exact sizes, colours, materials, installation requirements and stock with the showroom before ordering.</p>
         <h3>Prices, delivery and availability</h3><p>Request a quotation with your preferred model, dimensions, quantity and delivery location in Lagos or Warri. Our team can confirm current stock and applicable delivery or installation charges.</p><h3>What to consider when choosing</h3>
