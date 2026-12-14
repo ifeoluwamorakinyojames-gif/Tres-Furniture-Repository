@@ -14,6 +14,7 @@ export function Header() {
           <Link href="/collections/furniture">Furniture</Link>
           <Link href="/collections/playground">Playground Equipment</Link>
           <Link href="/collections/gym">Gym Equipment</Link>
+          <Link href="/collections/sports">Recreational &amp; Games Equipment</Link>
         </div>
       </nav>
     </header>
