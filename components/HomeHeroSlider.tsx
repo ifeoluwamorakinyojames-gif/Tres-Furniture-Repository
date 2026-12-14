@@ -46,7 +46,7 @@ export default function HomeHeroSlider() {
             
             <div className="heroActions">
               <Link className="btn" href={slide.href} tabIndex={index === active ? 0 : -1}>{slide.action} →</Link>
-              <Link className="outlineBtn" href="/contact" tabIndex={index === active ? 0 : -1}>Request a quotation</Link>
+              <a className="outlineBtn" href={"https://wa.me/2348075415120?text="+encodeURIComponent("Hello RUFES, I would like a quotation for "+slide.title+".")} tabIndex={index === active ? 0 : -1}>Request a quotation</a>
             </div>
           </div>}
         </div>
