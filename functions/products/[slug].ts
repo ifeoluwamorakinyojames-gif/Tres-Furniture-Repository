@@ -1,8 +1,10 @@
+import { products } from '../../lib/catalog';
 import { SeoEnv,escapeHtml as e,baseUrl,jsonLd,htmlResponse } from '../_seo';
 type Product={slug:string;name:string;category:string;description:string;image_key:string|null;image_alt:string;image_caption:string;seo_title:string;meta_description:string;primary_keyword:string;specifications:string;brand:string;updated_at:string;indexable:number};
 export const onRequestGet:PagesFunction<SeoEnv> = async ctx=>{
  const slug=String(ctx.params.slug||'');
  if(!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug))return ctx.next();
+ if(products.some(p=>p.slug===slug&&p.image))return ctx.next();
  let p:Product|null;
  try{p=await ctx.env.DB.prepare('SELECT slug,name,category,description,image_key,image_alt,image_caption,seo_title,meta_description,primary_keyword,specifications,brand,updated_at,indexable FROM products WHERE slug=? AND published=1 LIMIT 1').bind(slug).first<Product>();}
  catch{return ctx.next();}
