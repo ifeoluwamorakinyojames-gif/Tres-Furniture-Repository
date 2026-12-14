@@ -1,13 +1,25 @@
 import Head from 'next/head';
 import Link from 'next/link';
-import { Header, Footer, CategoryCard, ProductCard } from '../components/Site';
-import { categories, products, photos } from '../lib/catalog';
+import { Header, Footer } from '../components/Site';
+import { products, photos } from '../lib/catalog';
 import { services, articles } from '../lib/content';
 import HomeHeroSlider from '../components/HomeHeroSlider';
 import { useSiteImages } from '../components/useSiteImages';
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://rufes-home-and-lifestyle.pages.dev';
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://rufesventures.com';
 
+const homeTiles = [
+  {name:'Couches',kind:'furniture',description:'Sofas and lounge seating'},
+  {name:'Tables & Dining Sets',kind:'furniture',description:'Dining and occasional tables',image:'https://images.unsplash.com/photo-1617806118233-18e1de247200?w=900&q=80'},
+  {name:'Figurines',kind:'decor',description:'Decorative sculptures and accents'},
+  {name:'Lighting & Chandeliers',kind:'lighting',description:'Decorative and statement lighting'},
+  {name:'Flowers & Vases',kind:'flowers',description:'Floral arrangements and vases'},
+  {name:'Rugs',kind:'textiles',description:'Floor coverings'},
+  {name:'Throw Pillows & Blankets',kind:'textiles',description:'Cushions and soft furnishings',image:'https://images.unsplash.com/photo-1584100936595-c0654b55a2e2?w=900&q=80'},
+  {name:'Gym Equipment',kind:'gym',description:'Fitness and exercise equipment',product:'motorised-treadmill-with-display'},
+  {name:'Playground Equipment',kind:'playground',description:'Indoor and outdoor play equipment',product:'triple-tower-playground-with-swings'},
+  {name:'Recreational & Games Equipment',kind:'sports',description:'Sports, bicycles and games',product:'green-felt-pool-table'},
+];
 const groups = [
   { name: 'Furniture & interiors', text: 'Comfortable living, considered design.', image: photos.furniture, href: '/collections/furniture', tag: 'CURATED LIVING' },
   { name: 'Chandeliers & lighting', text: 'Statement pieces that transform a room.', image: photos.lighting, href: '/collections/lighting', tag: 'LIGHTING EDIT' },
@@ -33,7 +45,11 @@ export default function Home() {
     <main className="homeMain">
       <section className="wrap">
         <div className="sectionTitle"><div><span className="sectionKicker">EXPLORE RUFES</span><h2>Explore our product collections</h2></div><Link href="/collections">All collections →</Link></div>
-        <div className="categoryGrid">{categories.map(c => <CategoryCard key={c.slug} c={c} />)}</div>
+        <div className="categoryGrid">{homeTiles.map(c => {
+          const direct=products.find(p=>p.slug===c.product)?.image;
+          const assigned=siteImage('tile:'+c.name.toLowerCase().replace(/[^a-z0-9]+/g,'-'),c.image||siteImage('category:'+c.kind,photos[c.kind]).src);
+          return <Link className="tile" key={c.name} href={'/collections/'+c.kind+'/'}><img src={direct||assigned.src} alt={c.name} loading="lazy"/><div><strong>{c.name}</strong><span className="muted">{c.description}</span></div></Link>;
+        })}</div>
       </section>
       <section className="wrap editorialWrap">
         <div className="sectionTitle"><div><span className="sectionKicker">DESIGNED FOR EVERY SPACE</span><h2>Find your inspiration</h2></div></div>
