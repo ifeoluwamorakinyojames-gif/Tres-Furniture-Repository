@@ -33,14 +33,13 @@ export default function HomeHeroSlider() {
   };
 
   return (
-    <section className="rufesSlider" style={active===0?{height:"auto",minHeight:0,aspectRatio:"2 / 1"}:undefined} aria-label="Featured RUFES collections" aria-roledescription="carousel" onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)} onFocusCapture={() => setPaused(true)} onBlurCapture={event => { if (!event.currentTarget.contains(event.relatedTarget as Node | null)) setPaused(false); }}>
+    <section className="rufesSlider" aria-label="Featured RUFES collections" aria-roledescription="carousel" onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)} onFocusCapture={() => setPaused(true)} onBlurCapture={event => { if (!event.currentTarget.contains(event.relatedTarget as Node | null)) setPaused(false); }}>
       <h1 style={{position:"absolute",width:1,height:1,overflow:"hidden",clipPath:"inset(50%)"}}>{defaultSlides[0].title}</h1>
       {slides.map((slide, index) => (
         <div key={slide.slot} className={'rufesSlide' + (index === active ? ' isActive' : '')} aria-hidden={index !== active} style={{ backgroundImage: 'none', backgroundColor: '#302321' }}>
-          {index === active && index !== 0 && <div aria-hidden="true" style={{position:'absolute',inset:0,overflow:'hidden',pointerEvents:'none'}}><div style={{position:'absolute',inset:'-24px',backgroundImage:'url("'+slide.image+'")',backgroundSize:'cover',backgroundPosition:'center',filter:'blur(28px)',opacity:.85}}/><div style={{position:'absolute',inset:0,background:'linear-gradient(90deg,rgba(35,22,20,.55),rgba(35,22,20,.08) 65%,rgba(35,22,20,.2))'}}/></div>}
-          {index === active && index === 0 && <Link href="/collections/" aria-label={slide.title + ' — Explore collections'} style={{position:'absolute',inset:0,display:'block',background:'#750b0b'}}><img src={slide.image} alt={slide.title} fetchPriority="high" loading="eager" style={{width:'100%',height:'100%',objectFit:'contain',display:'block'}}/></Link>}
-          {index === active && index !== 0 && <img className="rufesFitImage" src={slide.image} alt={slide.title} style={{position:'absolute',inset:0,width:'100%',height:'100%',objectFit:'contain',objectPosition:'center',pointerEvents:'none'}} />}
-          {index !== 0 && <div className="rufesSlideInner" style={{position:'relative',zIndex:1,textShadow:'0 2px 8px #231614',background:'linear-gradient(90deg,rgba(35,22,20,.78),rgba(35,22,20,.38) 75%,transparent)',borderRadius:8}}> 
+          {index === active && <div aria-hidden="true" style={{position:'absolute',inset:0,overflow:'hidden',pointerEvents:'none'}}><div style={{position:'absolute',inset:'-24px',backgroundImage:'url("'+slide.image+'")',backgroundSize:'cover',backgroundPosition:'center',filter:'blur(28px)',opacity:.85}}/><div style={{position:'absolute',inset:0,background:'linear-gradient(90deg,rgba(35,22,20,.55),rgba(35,22,20,.08) 65%,rgba(35,22,20,.2))'}}/></div>}
+          {index === active && <img className="rufesFitImage" src={slide.image} alt={slide.title} style={{position:'absolute',inset:0,width:'100%',height:'100%',objectFit:'contain',objectPosition:'center',pointerEvents:'none'}} />}
+          {<div className="rufesSlideInner" style={{position:'relative',zIndex:1,textShadow:'0 2px 8px #231614',background:'linear-gradient(90deg,rgba(35,22,20,.78),rgba(35,22,20,.38) 75%,transparent)',borderRadius:8}}> 
             <span className="showcaseKicker">RUFES · LAGOS &amp; WARRI</span>
             <h2>{slide.title}</h2>
             
