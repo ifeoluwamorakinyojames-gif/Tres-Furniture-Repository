@@ -11,14 +11,9 @@ export function Header() {
         </Link>
         <div className="links">
           <Link href="/">Home</Link>
-          <Link href="/collections">Collections</Link>
-          <Link href="/services">Services</Link>
-          <Link href="/blog">Blog</Link>
-          <Link href="/search">Search</Link>
-          <Link href="/gallery">Gallery</Link>
-          <Link href="/about">About</Link>
-          <Link href="/showroom">Locations</Link>
-          <Link href="/contact">Contact</Link>
+          <Link href="/collections/furniture">Furniture</Link>
+          <Link href="/collections/playground">Playground Equipment</Link>
+          <Link href="/collections/gym">Gym Equipment</Link>
         </div>
       </nav>
     </header>
@@ -35,7 +30,7 @@ export function Footer() {
           <div><h3>Lagos — Headquarters</h3><p>Shop I265, Road 5, Ikota Shopping Complex, Lagos, Nigeria</p><p><a href="https://www.google.com/maps/search/?api=1&query=Shop%20I265%2C%20Road%205%2C%20Ikota%20Shopping%20Complex%2C%20Lagos%2C%20Nigeria">Get directions</a></p><h3>Warri / Effurun Branch</h3><p>62 Airport Road, Effurun, near Ugboroke Junction, Delta State, Nigeria</p><p><a href="https://www.google.com/maps/search/?api=1&query=62%20Airport%20Road%2C%20Effurun%2C%20near%20Ugboroke%20Junction%2C%20Delta%20State%2C%20Nigeria">Get directions</a></p><p><a href="tel:+2348075415120">Call 08075415120</a> · <a href="https://wa.me/2348075415120">WhatsApp</a></p></div>
           <br />
           Contact the showroom to confirm product availability.
-          <p className="footerLinks"><Link href="/about">About</Link> · <Link href="/services">Services</Link> · <Link href="/blog">Blog</Link> · <Link href="/gallery">Gallery</Link> · <Link href="/faqs">FAQs</Link> · <Link href="/privacy">Privacy</Link> · <Link href="/terms">Website terms</Link></p>
+          <p className="footerLinks"><Link href="/collections">All collections</Link> · <Link href="/search">Search</Link> · <Link href="/showroom">Locations</Link> · <Link href="/contact">Contact</Link> · <Link href="/about">About</Link> · <Link href="/services">Services</Link> · <Link href="/blog">Blog</Link> · <Link href="/gallery">Gallery</Link> · <Link href="/faqs">FAQs</Link> · <Link href="/privacy">Privacy</Link> · <Link href="/terms">Website terms</Link></p>
         </div>
       </div>
     </footer>
