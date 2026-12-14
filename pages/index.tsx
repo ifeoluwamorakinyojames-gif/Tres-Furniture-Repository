@@ -61,7 +61,6 @@ export default function Home() {
         <p>Customer stories and photographs of completed projects will be shared here as they become available.</p>
         <a className="btn" href="https://wa.me/2348075415120?text=Hello%20RUFES%2C%20I%20would%20like%20to%20request%20a%20quotation.">Request a quotation on WhatsApp →</a>
       </section>
-      <section className="wrap"><div className="visitBanner"><div><span className="sectionKicker">COME SEE US</span><h2>Visit the RUFES showroom</h2><div><h3>Lagos — Headquarters</h3><p>Shop I265, Road 5, Ikota Shopping Complex, Lagos, Nigeria</p><p><a href="https://www.google.com/maps/search/?api=1&query=Shop%20I265%2C%20Road%205%2C%20Ikota%20Shopping%20Complex%2C%20Lagos%2C%20Nigeria">Get directions</a></p><h3>Warri / Effurun Branch</h3><p>62 Airport Road, Effurun, near Ugboroke Junction, Delta State, Nigeria</p><p><a href="https://www.google.com/maps/search/?api=1&query=62%20Airport%20Road%2C%20Effurun%2C%20near%20Ugboroke%20Junction%2C%20Delta%20State%2C%20Nigeria">Get directions</a></p><p><a href="tel:+2348075415120">Call 08075415120</a> · <a href="https://wa.me/2348075415120">WhatsApp</a></p></div></div><Link className="btn" href="/showroom">Plan your visit →</Link></div></section>
     </main>
     <Footer />
   </>;
