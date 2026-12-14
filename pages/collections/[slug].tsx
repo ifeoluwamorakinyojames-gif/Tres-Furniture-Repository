@@ -51,21 +51,14 @@ export default function Category({ slug }: { slug: string }) {
           {name:'Plants and Vases',kind:'flowers',id:'plants-vases'},
           {name:'Mirrors and Picture Frames',kind:'decor',id:'mirrors-frames'},
         ].map(t=><Link className="tile" key={t.id} href={t.kind==='furniture'?'#furniture-products':'/collections/'+t.kind+'/'}><img src={photos[t.kind]} alt={t.name+' collection illustration'} loading="lazy"/><div><strong>{t.name}</strong></div></Link>)}</div>:null}
-        <div id="furniture-products"><FeaturedProducts category={slug} /></div>
-        <h2>Explore {c.name.toLowerCase()} in Lagos and Warri</h2>
-        <p>RUFES Strategic Ventures helps customers explore {c.name.toLowerCase()} for homes, businesses and other spaces. The catalogue is illustrative; request real product photographs and confirm exact sizes, colours, materials, installation requirements and stock with the showroom before ordering.</p>
-        <h3>Prices, delivery and availability</h3><p>Request a quotation with your preferred model, dimensions, quantity and delivery location in Lagos or Warri. Our team can confirm current stock and applicable delivery or installation charges.</p><h3>What to consider when choosing</h3>
-        <p>Start with the intended use, the available space, practical maintenance and your preferred style. Check dimensions and suitability for the installation location. For equipment and electrical items, request model-specific technical details and qualified installation guidance.</p>
-        <h2>Shopping for {c.name.toLowerCase()} in Lagos and Warri?</h2>
-        <p>
-          Visit our Lagos or Warri showroom or send an enquiry for product photographs,
-          dimensions, pricing and availability. Product details are confirmed by
-          our team.
-        </p>
-        <p><Link href="/services">Explore installation and delivery services →</Link> · <Link href="/blog">Read buying guides →</Link></p>
-        <Link className="btn" href="/contact">
-          Contact RUFES →
-        </Link>
+        {slug==='playground' && <div className="categoryGrid">{[
+          {name:'Bouncy Castles',id:'bouncy',product:'castle-bounce-house-with-double-slide'},
+          {name:'Swimming Pools',id:'pools',product:''},
+          {name:'Daycare Items',id:'daycare',product:''},
+          {name:'Play Houses',id:'playhouses',product:'triple-tower-playground-with-swings'},
+          {name:'Trampolines',id:'trampolines',product:'round-trampoline-with-enclosure'}
+        ].map(t=><Link className="tile" key={t.id} href={'#'+t.id}><img src={products.find(p=>p.slug===t.product)?.image||photos.playground} alt={t.name} loading="lazy"/><div><strong>{t.name}</strong></div></Link>)}</div>}
+        {slug==='playground' ? [{id:'bouncy',name:'Bouncy Castles',pattern:'bounce|inflatable castle'},{id:'pools',name:'Swimming Pools',pattern:'swimming pool'},{id:'daycare',name:'Daycare Items',pattern:'daycare|nursery'},{id:'playhouses',name:'Play Houses',pattern:'playground|playhouse|swing|water slide'},{id:'trampolines',name:'Trampolines',pattern:'trampoline'}].map(t=><section key={t.id} id={t.id}><h2>{t.name}</h2><FeaturedProducts category={slug} pattern={t.pattern}/></section>):<div id="furniture-products"><FeaturedProducts category={slug} /></div>}
       </main>
       <Footer />
     </>
