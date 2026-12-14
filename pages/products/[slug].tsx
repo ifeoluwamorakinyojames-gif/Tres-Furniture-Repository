@@ -69,30 +69,10 @@ export default function Product({ slug }: { slug: string }) {
             <p>
               <strong>Availability:</strong> Please confirm
             </p>
-            <Link className="btn" href={{ pathname: '/contact', query: { product: p.name } }}>
-              Request a quotation →
-            </Link>
+            <a className="btn" href={'https://wa.me/2348075415120?text='+encodeURIComponent('Hello RUFES, I would like to buy '+p.name+'. '+siteUrl+'/products/'+p.slug+'/')}>Buy on WhatsApp →</a>
           </div>
         </div>
-        <section style={{ marginTop: 50 }}>
-          <h2>Product details and buying guidance</h2>
-          <p>{p.name} is part of the {p.category.toLowerCase()} range presented by RUFES Strategic Ventures in Lagos and Warri, Delta State. The displayed photograph is an illustration, not a confirmed in-stock item. Ask our showroom for actual photographs, available models, measurements, finishes and a quotation before making a decision.</p>
-          <h3>What should I check before ordering?</h3>
-          <p>Confirm the dimensions and fit for your intended space, product materials and finish, care or operating requirements, delivery arrangements and whether installation is needed. Any technical specification must be confirmed for the exact model offered.</p>
-          <h3>Where can I view related items?</h3>
-          <p><Link href={'/collections/' + p.kind}>Explore the {p.category} collection →</Link> or <Link href="/showroom">find our showrooms →</Link>.</p>
-          <h2>Frequently asked questions</h2>
-          <h3>Where can I enquire about {p.name.toLowerCase()} in Lagos and Warri?</h3>
-          <p>
-            Contact RUFES Strategic Ventures or visit our Lagos headquarters or Airport Road showroom in Effurun to ask about current products.
-          </p>
-          <h3>Is this item available now?</h3>
-          <p>
-            Please contact the showroom to confirm current availability,
-            specifications and price.
-          </p>
-        </section>
-        <section><h2>Related RUFES collections and services</h2><p><Link href="/collections">Browse all product categories →</Link> · <Link href="/services">Installation and delivery services →</Link> · <Link href="/blog">Product buying guides →</Link></p></section>
+        <section style={{marginTop:35}}><h2>Delivery</h2><p>We deliver nationwide. For physical inspection, visit our Lagos Showroom or Warri Showroom.</p></section>
       </main>
       <Footer />
     </>
