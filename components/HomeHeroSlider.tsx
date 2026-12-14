@@ -20,7 +20,7 @@ const defaultSlides = [
 export default function HomeHeroSlider() {
   const [active, setActive] = useState(0);
   const siteImage = useSiteImages();
-  const slides = defaultSlides.map(s => ({...s,image:siteImage(s.slot,s.image).src}));
+  const slides = defaultSlides.map(s => ({...s,image:s.image.startsWith('/products-media/')?s.image:siteImage(s.slot,s.image).src}));
   const [paused, setPaused] = useState(false);
   useEffect(() => {
     if (paused || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
@@ -37,7 +37,7 @@ export default function HomeHeroSlider() {
       {slides.map((slide, index) => (
         <div key={slide.slot} className={'rufesSlide' + (index === active ? ' isActive' : '')} aria-hidden={index !== active} style={{ backgroundImage: 'none', backgroundColor: '#302321' }}>
           {index === active && <div aria-hidden="true" style={{position:'absolute',inset:0,overflow:'hidden',pointerEvents:'none'}}><div style={{position:'absolute',inset:'-24px',backgroundImage:'url("'+slide.image+'")',backgroundSize:'cover',backgroundPosition:'center',filter:'blur(28px)',opacity:.85}}/><div style={{position:'absolute',inset:0,background:'linear-gradient(90deg,rgba(35,22,20,.55),rgba(35,22,20,.08) 65%,rgba(35,22,20,.2))'}}/></div>}
-          {index === active && index === 0 && <div style={{position:'absolute',inset:0,display:'grid',gridTemplateColumns:'repeat(3,minmax(0,1fr))',gap:4}}>{[siteImage('category:gym',photo('motorised-treadmill-with-display','gym')).src,siteImage('category:furniture',photos.furniture).src,siteImage('category:playground',photo('triple-tower-playground-with-swings','playground')).src].map((src,i)=><img key={i} src={src} alt={['Gym equipment','Furniture','Playground equipment'][i]} style={{width:'100%',height:'100%',objectFit:'cover',minWidth:0}}/>)}</div>}
+          {index === active && index === 0 && <div style={{position:'absolute',inset:0,display:'grid',gridTemplateColumns:'repeat(3,minmax(0,1fr))',gap:4}}>{[photo('motorised-treadmill-with-display','gym'),siteImage('category:furniture',photos.furniture).src,photo('triple-tower-playground-with-swings','playground')].map((src,i)=><img key={i} src={src} alt={['Gym equipment','Furniture','Playground equipment'][i]} style={{width:'100%',height:'100%',objectFit:'cover',minWidth:0}}/>)}</div>}
           {index === active && index !== 0 && <img className="rufesFitImage" src={slide.image} alt={slide.title} style={{position:'absolute',inset:0,width:'100%',height:'100%',objectFit:'contain',objectPosition:'center',pointerEvents:'none'}} />}
           <div className="rufesSlideInner" style={{position:'relative',zIndex:1,textShadow:'0 2px 8px #231614',background:'linear-gradient(90deg,rgba(35,22,20,.78),rgba(35,22,20,.38) 75%,transparent)',borderRadius:8}}> 
             <span className="showcaseKicker">RUFES · LAGOS &amp; WARRI</span>
